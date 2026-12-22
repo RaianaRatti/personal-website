@@ -31,3 +31,4 @@ One image per entry on the personal site that had no picture yet (Dec 21, 2026).
 | Dean's List and University Honors | deans-list-university-honors.jpg | Reused Honors Convocation photo |
 | Valedictorian | valedictorian.png | Pixel illustration |
 | Aryabhata Ganit Challenge 2023 | aryabhata-ganit-challenge.png | Rendered from certificates/aryabhatta-ganit-challenge.pdf |
+| Hero background | red-forest-painting.jpg | Raiana's own watercolor painting |

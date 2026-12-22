@@ -379,6 +379,20 @@ const ICONS = {
 };
 
 // left/right arrows are the down arrow turned
+ICONS.moon = [
+  "....##......",
+  "..###.......",
+  ".##.#.......",
+  ".#..#.......",
+  "##..#.......",
+  "#...##......",
+  "#....##.....",
+  "##....######",
+  ".#........#.",
+  ".##......##.",
+  "..###..###..",
+  "....####....",
+];
 ICONS.right = ICONS.down.map((_, r) => ICONS.down.map((row) => row[ICONS.down.length - 1 - r]).join(""));
 ICONS.left = ICONS.right.map((row) => [...row].reverse().join(""));
 
@@ -1249,6 +1263,25 @@ const statsHtml = (stats) =>
 document.querySelectorAll("[data-icon]").forEach((el) => {
   el.innerHTML = pixelSvg(ICONS[el.dataset.icon]);
 });
+
+// ---------- theme toggle (corner + inside the level screen) ----------
+const themeBtns = document.querySelectorAll(".theme-toggle");
+const syncTheme = () =>
+  themeBtns.forEach((b) => b.setAttribute("aria-pressed", document.documentElement.dataset.theme === "dark"));
+themeBtns.forEach((b) => {
+  b.innerHTML = pixelSvg(ICONS.moon, "", true);
+  b.addEventListener("click", () => {
+    const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = t;
+    document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#161514" : "#fafafa";
+    try {
+      localStorage.setItem("theme", t);
+    } catch {}
+    syncTheme();
+  });
+});
+syncTheme();
+
 document.querySelectorAll("[data-sprite]").forEach((el) => {
   el.innerHTML = `<span class="f1">${pixelSvg(ICONS.walkA, "", true)}</span><span class="f2">${pixelSvg(ICONS.walkB, "", true)}</span>`;
 });

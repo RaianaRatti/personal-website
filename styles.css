@@ -8,9 +8,29 @@
   --ink-3: #77736d;
   --accent: #f9c6d8;
   --accent-soft: #fdeef3;
+  --on-accent: #1c1b1a;
+  --emboss: #e4e4e4;
+  --drop: #d6d6d6;
+  --wash: 58%;
   --font: "Tiny5", "Pixelify Sans", ui-monospace, monospace;
   --step: steps(2, end);
   --px: -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: #161514;
+  --paper-2: #211f1d;
+  --card: #1c1b1a;
+  --line: #2c2a28;
+  --ink: #ece9e4;
+  --ink-2: #c9c5bf;
+  --ink-3: #96918a;
+  --accent-soft: #4a2c37;
+  --emboss: #33302d;
+  --drop: #3a3734;
+  --wash: 78%;
+  color-scheme: dark;
 }
 
 *,
@@ -37,7 +57,7 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 a {
@@ -198,11 +218,21 @@ svg.ico rect.ico__fill {
 /* ---------- hero ---------- */
 .hero {
   position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
   min-height: 100svh;
   padding: 72px 16px;
   text-align: center;
+}
+/* my red forest painting, washed out under the paper color and faded into the page */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(color-mix(in srgb, var(--paper) var(--wash), transparent), var(--paper)),
+    url("images/red-forest-painting.jpg") center / cover no-repeat;
 }
 
 .intro h1 {
@@ -210,7 +240,7 @@ svg.ico rect.ico__fill {
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: 0.01em;
-  text-shadow: 0.03em 0.03em 0 #e4e4e4;
+  text-shadow: 0.03em 0.03em 0 var(--emboss);
 }
 .intro h1::after {
   content: "";
@@ -230,7 +260,7 @@ svg.ico rect.ico__fill {
   margin: clamp(28px, 5svh, 48px) auto 0;
   padding: 22px 24px 20px;
   background: var(--card);
-  box-shadow: var(--px), -8px 8px 0 0 #d6d6d6;
+  box-shadow: var(--px), -8px 8px 0 0 var(--drop);
   text-align: left;
 }
 .say__name {
@@ -304,7 +334,7 @@ svg.ico rect.ico__fill {
   margin: 120px auto 80px;
   padding: 48px 24px;
   background: var(--card);
-  box-shadow: var(--px), -10px 10px 0 0 #d6d6d6;
+  box-shadow: var(--px), -10px 10px 0 0 var(--drop);
   text-align: center;
 }
 .contact__email {
@@ -602,6 +632,31 @@ svg.ico rect.ico__fill {
   position: absolute;
   inset: 0;
   animation: frame 0.24s steps(1, end) infinite reverse;
+}
+
+/* ---------- theme toggle: outline moon in light, filled in dark ---------- */
+.theme-toggle {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 2px;
+  color: var(--ink);
+}
+.theme-toggle--corner {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 50;
+}
+.theme-toggle svg {
+  width: 100%;
+  height: 100%;
+}
+.theme-toggle svg.ico rect.ico__fill {
+  fill: transparent;
+}
+:root[data-theme="dark"] .theme-toggle svg.ico rect.ico__fill {
+  fill: currentColor;
 }
 
 /* ---------- loading screen ---------- */
@@ -1008,7 +1063,7 @@ li + li .item {
 mark {
   padding: 0 2px;
   background: var(--accent);
-  color: inherit;
+  color: var(--on-accent);
 }
 
 /* ---------- term tooltips ---------- */
@@ -1022,6 +1077,7 @@ mark {
 .term:hover,
 .term:focus-visible {
   background: var(--accent);
+  color: var(--on-accent);
   outline: none;
 }
 .tip {

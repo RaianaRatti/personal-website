@@ -5,15 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Raiana Ratti — CS + EE at the University of Michigan. Research, projects, teaching and awards." />
     <meta name="theme-color" content="#fafafa" />
-    <title>Raiana Ratti</title>
+    <title>RaianaRatti</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet" />
     <!-- digits only, from Tiny5: Pixelify's 5 reads like a backwards 2 -->
     <link href="https://fonts.googleapis.com/css2?family=Tiny5&text=0123456789&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      // set the theme before first paint: saved choice, else the OS preference
+      (() => {
+        let t;
+        try { t = localStorage.getItem("theme"); } catch {}
+        if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+        document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#161514" : "#fafafa";
+      })();
+    </script>
   </head>
   <body>
+    <button type="button" class="theme-toggle theme-toggle--corner" aria-label="Dark mode" aria-pressed="false"></button>
     <main>
       <header class="hero">
         <div class="intro">
@@ -99,6 +111,7 @@
             <p class="log__kicker" id="log-kicker"></p>
             <h2 id="log-title"></h2>
           </div>
+          <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false"></button>
           <button type="button" class="close-btn" id="log-close" aria-label="Close" data-icon="close" autofocus></button>
         </header>
         <div class="log__body">
