@@ -9,6 +9,8 @@
   --accent: #f9c6d8;
   --accent-soft: #fdeef3;
   --on-accent: #1c1b1a;
+  --skin: #f1c9a5;
+  --hair: #1c1b1a;
   --emboss: #e4e4e4;
   --drop: #d6d6d6;
   --wash: 58%;
@@ -30,6 +32,7 @@
   --emboss: #33302d;
   --drop: #3a3734;
   --wash: 78%;
+  --hair: #5a4035;
   color-scheme: dark;
 }
 
@@ -97,6 +100,18 @@ svg.ico rect {
 }
 svg.ico rect.ico__fill {
   fill: var(--card);
+}
+svg.ico rect.ico__h {
+  fill: var(--hair);
+}
+svg.ico rect.ico__e {
+  fill: #1c1b1a;
+}
+svg.ico rect.ico__s {
+  fill: var(--skin);
+}
+svg.ico rect.ico__p {
+  fill: var(--accent);
 }
 [data-icon] {
   display: inline-flex;
@@ -622,12 +637,10 @@ svg.ico rect.ico__fill {
 .player.walking .sprite {
   animation: none;
 }
-.player.walking .f1,
-.save:hover .f1 {
+.player.walking .f1 {
   animation: frame 0.24s steps(1, end) infinite;
 }
-.player.walking .f2,
-.save:hover .f2 {
+.player.walking .f2 {
   display: block;
   position: absolute;
   inset: 0;
