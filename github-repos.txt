@@ -1,0 +1,37 @@
+Github Profile: https://github.com/RaianaRatti
+Github Repos: https://github.com/RaianaRatti?tab=repositories
+
+High-tier
+1. duck-predict: https://github.com/RaianaRatti/duck-predict
+2. voice-detection: https://github.com/RaianaRatti/voice_detection
+3. quad-speech: https://github.com/RaianaRatti/quad-speech
+4. clearwave: https://github.com/RaianaRatti/clearwave
+5. mfly-auton-mapping: https://github.com/garethTatum/mfly-auton-cv-mapping-exploration
+6. no-badge-actors: https://github.com/RaianaRatti/no-badge-actors.git
+
+Middle-tier
+1. ballot-back: https://github.com/RaianaRatti/ballot-back
+2. yoink: https://github.com/RaianaRatti/youtube-downloader-yoink
+3. canvas-file-grabber: https://github.com/RaianaRatti/canvas-file-grabber
+4. pixelator: https://github.com/RaianaRatti/pixelator
+5. ascii-art-generator: https://github.com/RaianaRatti/ascii-art-generator
+6. cv-playground: https://github.com/RaianaRatti/cv-playground
+7. pixel-github: https://github.com/RaianaRatti/pixel-github.git
+8. pause-n-play: https://github.com/RaianaRatti/pause-n-play.git
+9. symbol-writer: https://github.com/RaianaRatti/symbol-writer.git
+10. everything-pdf: https://github.com/RaianaRatti/everything-pdf.git
+
+Low-tier
+1. synx: https://github.com/RaianaRatti/synx
+2. christmas-chase: https://github.com/RaianaRatti/christmas-chase
+4. f2-secure: https://github.com/RaianaRatti/f2-secure
+5. 2048: https://github.com/RaianaRatti/2048
+6. spaceship-battle: https://github.com/RaianaRatti/spaceship-battle
+7. flappy-ghost: https://github.com/RaianaRatti/flappy-ghost
+8. rock-paper-scissors: https://github.com/RaianaRatti/rock-paper-scissors
+9. todo-list: https://github.com/RaianaRatti/todo-list
+10. gps-app: https://github.com/RaianaRatti/GPS_app
+11. lil-todo-list: https://github.com/RaianaRatti/lil-todo-list.git
+
+Horrible-tier
+1. cuboid-maker: https://github.com/RaianaRatti/cuboid-maker
