@@ -428,6 +428,7 @@ function pixelSvg(rows, cls = "", solid = false) {
 // ---------- content ----------
 // a key term with a hover / tap description
 const term = (label, tip) => `<span class="term" tabindex="0" data-tip="${tip}">${label}</span>`;
+const listHtml = (items) => (items ? `<ul class="list">${items.map((b) => `<li>${b}</li>`).join("")}</ul>` : "");
 
 const T = {
   rheed: term("RHEED", "Reflection high-energy electron diffraction: an electron beam glances off a growing crystal, and its diffraction pattern shows the surface structure in real time."),
@@ -447,7 +448,7 @@ const SECTIONS = [
     label: "Education",
     icon: "cap",
     stats: [
-      ["4.0", "UMich GPA"],
+      ["3.96", "UMich GPA"],
       ["1/461", "class rank"],
       ["1590", "SAT"],
       ["top 5%", "Branstrom Prize"],
@@ -456,14 +457,25 @@ const SECTIONS = [
       {
         title: "University of Michigan, College of Engineering",
         photo: { src: "images/university-of-michigan.jpg", alt: "A brick University of Michigan tower flying a blue Block M flag against a bright sky" },
-        degree: "B.S.E. Computer Science + Electrical Engineering, Minor in Mathematics",
+        degree: "Computer Science + Mathematics",
         place: "Ann Arbor, MI",
         date: "Aug 2025 – May 2029",
-        blurb: "Computer science + electrical engineering, with a math minor.",
+        blurb: [
+          "Studying <mark>Computer Science + Mathematics</mark> at Michigan",
+          "Focused on computer vision, machine learning and semiconductors",
+          "Also doing research, leading CV on a drone team and tutoring",
+        ],
         facts: [
-          "<b>GPA:</b> <mark>4.0 / 4.0</mark>",
-          `<b>Awards:</b> ${term("Dean's List", "College of Engineering honor for a term GPA of 3.5 or higher with at least 12 graded credits.")} and ${term("University Honors", "University-wide honor for a term GPA of 3.5 or higher while carrying 14+ credits, at least 12 of them graded.")} every semester, plus the ${term("William J. Branstrom Freshman Prize", "Given to students in the top 5% of the freshman class by GPA and recognized at Honors Convocation.")}`,
-          `<b>Coursework:</b> ${term("Programming and Data Structures", "EECS 280: C++, abstract data types, dynamic memory, containers and recursion.")}, ${term("Discrete Math", "EECS 203: logic, proofs, sets, combinatorics, graphs and induction.")}, ${term("Vector Calculus", "MATH 215: multivariable calculus, partial derivatives, multiple integrals and the theorems of Green, Stokes and Gauss.")}, ${term("Differential Equations", "MATH 216: first- and second-order ODEs, linear systems and Laplace transforms.")}`,
+          "<b>GPA:</b> <mark>3.96 / 4.0</mark>",
+          `<b>Awards:</b> ${listHtml(["Dean's List, every semester", "University Honors, every semester", "William J. Branstrom Freshman Prize"])}`,
+          `<b>Coursework:</b> ${listHtml([
+            "Multivariable and Vector Calculus (MATH 215)",
+            "Differential Equations (MATH 216)",
+            "Discrete Mathematics (EECS 203)",
+            "Linear Algebra (MATH 214)",
+            "Data Structures and Algorithms (EECS 281)",
+            "Intro to Computer Organization (EECS 370)",
+          ])}`,
         ],
       },
       {
@@ -472,15 +484,29 @@ const SECTIONS = [
         degree: "High School Diploma",
         place: "Canton, MI",
         date: "Sep 2021 – Jun 2025",
-        blurb: "Valedictorian, ranked 1st of 461.",
+        blurb: [
+          "Graduated from Canton High School in Canton, Michigan, in 2025",
+          "Finished <mark>1st of 461</mark> students in my class",
+          "Named <mark>valedictorian</mark> of the Class of 2025",
+        ],
         facts: [
           "<b>GPA:</b> 4.41 / 4.0 (weighted)",
-          "<b>SAT:</b> <mark>1590 / 1600</mark>, with Reading and Writing 800 and Math 790",
+          `<b>SAT:</b> <mark>1590 / 1600</mark> ${listHtml(["Reading and Writing: 800", "Math: 790"])}`,
+          `<b>Awards:</b> ${listHtml(["Valedictorian (2025)"])}`,
         ],
       },
       {
         title: "Jesus' Sacred Heart School",
         photo: { src: "images/jesus-sacred-heart-school.png", alt: "Jesus' Sacred Heart School's glass-fronted building with red trim, behind a green lawn", wide: true },
+        blurb: [
+          "The CBSE school in India where I first competed in math",
+          "Built <mark>F2 Secure</mark>, which the school still uses today",
+          "Started tutoring kids in my neighborhood in math and coding",
+        ],
+        facts: [
+          `<b>Awards:</b> ${listHtml(["2nd highest in class (2022)", "Aryabhata Ganit Challenge (2023)"])}`,
+          `<b>Projects:</b> ${listHtml(["F2 Secure", "Neighborhood Education Initiative"])}`,
+        ],
       },
     ],
   },
@@ -498,13 +524,17 @@ const SECTIONS = [
         role: "Undergraduate Research Assistant",
         place: "Ann Arbor, MI",
         date: "Sep 2026 – Present",
-        blurb: `Using computer vision on ${T.rheed} images to read film strain and guide semiconductor growth.`,
+        blurb: [
+          "The lab is teaching machines to <mark>grow semiconductors on their own</mark>",
+          `I use computer vision on ${T.rheed} images to read film strain live`,
+          "Co-wrote part of a <mark>forthcoming review paper</mark>",
+        ],
         tags: ["Computer Vision", "Regression", "Image Analysis", "Semiconductor Growth"], tagLabel: "Focus",
         details: [
-          `<b>Paper:</b> Wrote the ${T.mbe} sub-section of a forthcoming review paper on ${T.rheed}-guided, closed-loop ${T.iiin} epitaxy`,
+          `<b>Paper:</b> Wrote the ${T.mbe} section of a review on ${T.rheed}-guided ${T.iiin} epitaxy`,
           `<b>Model:</b> Building a CV model with 2 M.S. students that maps ${T.rheed} images to film ${T.strain}`,
-          `<b>Features:</b> Extracts streak spacing and intensity oscillations from each image`,
-          `<b>Analysis:</b> Regresses film strain on substrate temperature, ${T.v3} and growth rate to find optimal growth conditions`,
+          "<b>Features:</b> Extracts streak spacing and intensity oscillations from each image",
+          `<b>Analysis:</b> Regresses strain on temperature, ${T.v3} and growth rate to find the best conditions`,
         ],
       },
       {
@@ -514,12 +544,15 @@ const SECTIONS = [
         role: "Team Lead",
         place: "Ann Arbor, MI",
         date: "Fall 2026 – Present",
-        blurb: `${T.rheed} monitoring that works in any growth chamber. We're 1 of 5 U.S. finalists.`,
+        blurb: [
+          "An international undergraduate semiconductor research competition",
+          "I lead team Specular, <mark>1 of 5 U.S. finalists</mark>",
+          `Making ${T.rheed} monitoring work in <mark>any growth chamber</mark>`,
+        ],
         tags: ["Computer Vision", "Benchmarking", "Calibration", "Simulation"], tagLabel: "Focus",
         details: [
-          "<b>Result:</b> Selected as <mark>1 of 5 U.S. Stage 2 finalists</mark>, now paired with industry researchers and funded to prototype",
-          "<b>Benchmark:</b> Built a cross-chamber RHEED benchmark from 3 labs' public data (SrTiO<sub>3</sub>, LaFeO<sub>3</sub>, CdTe) for leave-one-chamber-out tests",
-          "<b>Calibration:</b> Maps detector pixels to reciprocal space and self-calibrates the camera constant from streak spacing",
+          "<b>Benchmark:</b> Built a cross-chamber RHEED benchmark from 3 labs' public data",
+          "<b>Calibration:</b> Maps detector pixels to reciprocal space and self-calibrates the camera",
           "<b>Simulation:</b> Wrote a kinematic diffraction simulator to generate and check patterns",
         ],
       },
@@ -536,15 +569,18 @@ const SECTIONS = [
         role: "SWE AI Intern Lead",
         place: "Remote",
         date: "Jun 2026 – Sep 2026",
-        blurb: "Led the build of an AI phone agent that makes calls, talks in real time and books meetings.",
+        blurb: [
+          "Led the team building an <mark>AI phone agent</mark> that books meetings",
+          "It holds real-time conversations on live phone calls",
+          "Won <mark>Outstanding Performance</mark> in June and July",
+        ],
         tags: ["Node.js", "TypeScript", "Twilio", "RingCentral", "OpenAI"],
         details: [
-          "<b>Platform:</b> Architected a multi-tenant outbound voice platform with job-queue orchestration and persistent call state",
-          "<b>Reliability:</b> Multi-provider failover between Twilio and RingCentral, with secured webhook ingestion",
-          "<b>Voice pipeline:</b> Real-time speech-to-text → LLM → text-to-speech inside live phone calls",
-          "<b>Integrations:</b> CRM sync and calendar booking during the call",
+          "<b>Awards:</b> Won <mark>Outstanding Performance</mark> in June and July 2026",
+          "<b>Platform:</b> Architected a multi-tenant voice platform in <mark>Node.js</mark> and <mark>TypeScript</mark>",
+          "<b>Reliability:</b> Built failover between <mark>Twilio</mark> and <mark>RingCentral</mark>",
+          "<b>Voice:</b> Ran live <mark>speech-to-text → LLM → text-to-speech</mark> inside phone calls",
           "<b>Leadership:</b> Led code reviews and system design as team Navigator",
-          "<b>Recognition:</b> <mark>Outstanding Performance</mark> awards in June and July 2026",
         ],
       },
       {
@@ -553,13 +589,17 @@ const SECTIONS = [
         role: "SWE Full-Stack Intern",
         place: "Remote",
         date: "Apr 2026 – Sep 2026",
-        blurb: "Built self-running email and text campaigns, plus live click tracking, for client websites.",
+        blurb: [
+          "Built <mark>self-running email and text campaigns</mark> for client sites",
+          "Added <mark>live click tracking</mark> for every campaign",
+          "Worked across the full stack, from APIs to site themes",
+        ],
         tags: ["Next.js", "React", "Supabase", "Tailwind", "REST APIs"],
         details: [
-          "<b>Automation:</b> Engineered workflow execution on GoHighLevel APIs that dispatches campaign email, SMS and documents",
-          "<b>Analytics:</b> Real-time click tracking through dynamic link rewriting and redirect endpoints",
-          "<b>Config:</b> Persisted UI settings with Next.js Server Actions",
-          "<b>Theming:</b> Refactored dynamic theming across all <mark>6 site templates</mark>",
+          "<b>Automation:</b> Built campaign workflows on the <mark>GoHighLevel</mark> APIs",
+          "<b>Analytics:</b> Tracked clicks live with <mark>link rewriting</mark> and redirect endpoints",
+          "<b>Config:</b> Saved UI settings with <mark>Next.js</mark> Server Actions",
+          "<b>Theming:</b> Refactored theming across all 6 site templates in <mark>React</mark> and <mark>Tailwind</mark>",
         ],
       },
       {
@@ -568,13 +608,17 @@ const SECTIONS = [
         role: "Founder",
         place: "Ludhiana, Punjab, India",
         date: "Jun 2024 – Aug 2024",
-        blurb: "Face-recognition access control that identifies a person in under 300 ms.",
+        blurb: [
+          "A <mark>self-led</mark> face-recognition system for my rural school in India",
+          "Led a team of 3 to identify people in <mark>under 300 ms</mark>",
+          "The school <mark>still uses it today</mark>",
+        ],
         tags: ["Computer Vision", "MTCNN", "PostgreSQL", "pgvector"],
         details: [
-          "<b>Speed:</b> Real-time recognition in <mark>under 300 ms</mark>",
-          "<b>Scale:</b> 100+ labeled identities",
-          "<b>Method:</b> MTCNN face detection plus 768-dim face embeddings matched by similarity search in PostgreSQL with pgvector",
-          "<b>Accuracy:</b> About 92% recognition accuracy, and false accepts cut by 40% in system testing",
+          "<b>Team:</b> Led a team of 3 from idea to rollout",
+          "<b>Speed:</b> Recognizes a face in <mark>under 300 ms</mark>",
+          "<b>Method:</b> Detects faces with <mark>MTCNN</mark> and matches embeddings in <mark>PostgreSQL</mark> with <mark>pgvector</mark>",
+          "<b>Accuracy:</b> Reached about 92% accuracy and cut false accepts by 40%",
         ],
       },
     ],
@@ -587,54 +631,78 @@ const SECTIONS = [
       {
         title: "No Badge Actors: Verified Hardware Payments",
         date: "MHacks 2026",
-        blurb: "Turned a DEF CON badge into a crypto wallet that checks who you're paying. Won at MHacks.",
+        blurb: [
+          "Turned a DEF CON badge into a <mark>crypto wallet</mark> with our own OS",
+          "It checks who you're paying before you pay",
+          "Won <mark>first prize in the Solana track</mark> and a <mark>$1,000 grant</mark>",
+        ],
         tags: ["TypeScript", "Node.js", "Solana"],
         details: [
-          "<b>Award:</b> <mark>MHacks 2026 Best Use of Solana</mark>, with a $1,000 grant",
-          "<b>Team:</b> 3 people, 24 hours",
-          "<b>Security:</b> Bound Solana Attestation Service identities to each badge's key, blocking 5 attack types including spoofed payee requests",
-          "<b>Dashboard:</b> Tracks SPL token payments on Solana devnet, with 12 API routes and a simulated attacker mode",
+          "<b>Firmware:</b> Flashed our own OS onto the badge",
+          "<b>Identity:</b> Bound Solana Attestation Service identities to each badge's key",
+          "<b>Security:</b> Blocked 5 attack types, including spoofed payee requests",
+          "<b>Dashboard:</b> Tracked SPL token payments on devnet across 12 API routes",
         ],
       },
       {
         title: "DuckPredict: Clean-Energy Curtailment Forecasting",
-        blurb: `Predicts when California's grid will waste solar and wind power, 48 hours ahead.`,
+        blurb: [
+          "California wasted <mark>3.4 million MWh</mark> of clean power in 2024",
+          "DuckPredict forecasts that waste <mark>48 hours ahead</mark>",
+          "It suggests the best window to charge batteries instead",
+        ],
         tags: ["Python", "XGBoost", "FastAPI", "React"],
         details: [
-          `<b>Problem:</b> CAISO had about 3.4 million MWh of solar and wind ${T.curtail} in 2024`,
-          "<b>Model:</b> XGBoost on weather and load forecasts",
-          "<b>Result:</b> <mark>25% lower MAE</mark> than a naive baseline",
-          "<b>Insight:</b> Classifies each event as transmission-constrained or oversupply and suggests a specific charge window",
+          "<b>Model:</b> Trained XGBoost on weather and load forecasts",
+          "<b>Result:</b> Beat a naive baseline with <mark>25% lower MAE</mark>",
+          "<b>Insight:</b> Labels each event as transmission-limited or oversupply",
+          "<b>App:</b> Serves forecasts through a FastAPI backend and a React dashboard",
         ],
       },
       {
         title: "ClearWave: Classical Audio Denoiser",
-        blurb: "An audio cleaner built from pure math. No AI models.",
+        blurb: [
+          "Removes clicks, hum and hiss from audio",
+          "Uses <mark>pure signal-processing math</mark>, with no AI models",
+          "Every step is written from scratch",
+        ],
         tags: ["Python", "NumPy", "SciPy"],
         details: [
-          "<b>Rule:</b> No pretrained models or black boxes, only NumPy and SciPy",
-          "<b>STFT:</b> Short-time Fourier transform written from scratch with numpy.fft, reconstructing audio with MSE <mark>under 10<sup>-6</sup></mark>",
-          "<b>Noise types:</b> 4, handled with autoregressive click interpolation, 50/60 Hz comb notch filters and adaptive Wiener filtering",
+          "<b>STFT:</b> Wrote the short-time Fourier transform from scratch with numpy.fft",
+          "<b>Accuracy:</b> Reconstructs audio with MSE <mark>under 10<sup>-6</sup></mark>",
+          "<b>Clicks:</b> Fills in clicks with autoregressive interpolation",
+          "<b>Hum:</b> Notches out 50/60 Hz hum with comb filters",
+          "<b>Hiss:</b> Cleans broadband noise with adaptive Wiener filtering",
         ],
       },
       {
         title: "QuadSpeech: Four-Class Audio Classifier",
-        blurb: "Labels every 30 ms of audio as speech, silence, overlap or other sound.",
+        blurb: [
+          "Labels every 30 ms of audio as speech, silence, overlap or noise",
+          "Reaches <mark>97.4% accuracy</mark> on real meeting recordings",
+          "A building block for captioning and meeting tools",
+        ],
         tags: ["Python", "PyTorch", "librosa"],
         details: [
-          "<b>Model:</b> ResNet + causal LSTM",
-          "<b>Accuracy:</b> <mark>97.4%</mark> held-out accuracy on 7,400+ frames from the LibriSpeech and AMI meeting corpora",
-          "<b>Balance:</b> Raised balanced accuracy from 75.7% to 92.5% with weighted sampling, mixup, label smoothing and SpecAugment",
+          "<b>Model:</b> Combined a ResNet with a causal LSTM in PyTorch",
+          "<b>Data:</b> Trained on the LibriSpeech and AMI meeting corpora",
+          "<b>Balance:</b> Raised balanced accuracy from 75.7% to <mark>92.5%</mark>",
+          "<b>Training:</b> Used weighted sampling, mixup, label smoothing and SpecAugment",
         ],
       },
       {
         title: "Live Speaker Detection: Real-Time Diarization",
-        blurb: "Shows who is talking in a meeting, live, without leaving your computer.",
+        blurb: [
+          "Shows <mark>who is talking</mark> in a meeting, live",
+          "Runs <mark>entirely on your computer</mark>, so no audio leaves the room",
+          "Updates each speaker's talk time every half second",
+        ],
         tags: ["Python", "PyTorch", "SpeechBrain", "Flask"],
         details: [
-          "<b>Latency:</b> Streams per-speaker talk time every 0.5 s, with sub-second latency",
-          "<b>Embeddings:</b> 192-dim ECAPA-TDNN voice embeddings, matched by cosine similarity at a 0.85 threshold",
-          "<b>Improvement:</b> Centroid averaging over 100 embeddings <mark>cut false speaker splits by 60%</mark>",
+          "<b>Embeddings:</b> Turns each voice into a 192-dim ECAPA-TDNN embedding",
+          "<b>Matching:</b> Matches speakers by cosine similarity at a 0.85 threshold",
+          "<b>Stability:</b> Averages 100 embeddings per speaker, <mark>cutting false splits by 60%</mark>",
+          "<b>Streaming:</b> Streams results to a Flask page with sub-second latency",
         ],
       },
     ],
@@ -651,13 +719,16 @@ const SECTIONS = [
         role: "Peer Tutor",
         place: "Ann Arbor, MI",
         date: "Sep 2026 – Present",
-        blurb: "Tutoring first-year engineers until each idea clicks.",
-        tags: ["EECS 280", "EECS 203", "MATH 215"], tagLabel: "Courses",
+        blurb: [
+          "The College of Engineering's tutoring center",
+          "I tutor <mark>5 courses</mark>, from Calc III to EECS 280",
+          "<mark>80%</mark> of my students come back for more",
+        ],
+        tags: ["MATH 215", "MATH 216", "EECS 203", "EECS 280", "ENGR 101"], tagLabel: "Courses",
         details: [
-          "<b>Courses:</b> 5, including EECS 280, EECS 203 and MATH 215",
-          "<b>Hours:</b> 6 per week of drop-in and one-on-one sessions",
-          "<b>Reach:</b> 60+ engineering students this semester",
-          "<b>Return rate:</b> <mark>80% of students</mark> come back for follow-up sessions",
+          "<b>Hours:</b> Tutor 6 hours a week",
+          "<b>Reach:</b> Worked with 60+ students this semester",
+          "<b>Return rate:</b> <mark>80% of students</mark> come back for follow-ups",
         ],
       },
       {
@@ -668,11 +739,15 @@ const SECTIONS = [
         link: { href: "https://mfly.engin.umich.edu/", label: "mfly.engin.umich.edu" },
         place: "Ann Arbor, MI",
         date: "Apr 2026 – Present",
-        blurb: "Weekly hands-on computer-vision lessons for new drone-team members.",
+        blurb: [
+          "M-Fly's CV team writes the software that lets our drone see",
+          "I started <mark>weekly CV sessions</mark> for new members",
+          "<mark>All 8</mark> new members shipped code in their first semester",
+        ],
         tags: ["Homography", "RANSAC", "Feature Matching", "Object Detection"], tagLabel: "Topics",
         details: [
-          "<b>Sessions:</b> 12+, each on one CV concept or one part of the team's pipeline",
-          "<b>Members:</b> 8 new members onboarded onto the CV pipeline",
+          "<b>Sessions:</b> Ran 12+ sessions, each on one concept",
+          "<b>Members:</b> Onboarded 8 new members onto the pipeline",
           "<b>Outcome:</b> <mark>All 8</mark> contributed code in their first semester",
         ],
       },
@@ -683,12 +758,16 @@ const SECTIONS = [
         role: "Tutor, Calculus I and III",
         place: "Ann Arbor, MI",
         date: "Jan 2026 – Apr 2026",
-        blurb: "Drop-in tutor for Calculus I and III.",
+        blurb: [
+          "Michigan's drop-in help center for intro math",
+          "I tutored Calculus I and III",
+          "Helped <mark>150+ students</mark> in one semester",
+        ],
         tags: ["Calculus I", "Calculus III"], tagLabel: "Courses",
         details: [
-          "<b>Shifts:</b> 4 drop-in shifts per week",
-          "<b>Reach:</b> <mark>150+ students</mark> across Winter 2026, with 8+ recurring",
-          "<b>Topics:</b> 12 core topics, from limits to multiple integrals",
+          "<b>Shifts:</b> Worked 4 drop-in shifts a week",
+          "<b>Reach:</b> Helped <mark>150+ students</mark> in Winter 2026, with 8+ returning",
+          "<b>Topics:</b> Covered 12 core topics",
         ],
       },
       {
@@ -698,11 +777,15 @@ const SECTIONS = [
         role: "Math and C++, Grades 1–8",
         place: "Ludhiana, Punjab, India",
         date: "Jun 2022 – Jul 2024",
-        blurb: "Ran my own math and C++ tutoring for kids in India.",
+        blurb: [
+          "Ran <mark>my own tutoring program</mark> for kids in my neighborhood",
+          "Taught math and C++ to grades 1 through 8",
+          "<mark>85%</mark> of students raised their math grade a full letter",
+        ],
         tags: ["Math", "C++"], tagLabel: "Subjects",
         details: [
-          "<b>Students:</b> 30+ over 2 years",
-          "<b>Access:</b> 60% of students were girls or from lower-income families",
+          "<b>Students:</b> Taught 30+ students over 2 years",
+          "<b>Access:</b> 60% were girls or from lower-income families",
           "<b>Results:</b> <mark>85% raised their math grade</mark> by a full letter",
         ],
       },
@@ -724,13 +807,17 @@ const SECTIONS = [
         place: "Ann Arbor, MI",
         date: "Aug 2025 – Present",
         link: { href: "https://mfly.engin.umich.edu/", label: "mfly.engin.umich.edu" },
-        blurb: `Lead computer vision for M-Fly's autonomous delivery drone, built for the <a class="text-link" href="https://suas-competition.org/" target="_blank" rel="noopener">SUAS competition ↗</a>.`,
+        blurb: [
+          "M-Fly is Michigan's aero design team",
+          "We build a <mark>self-flying delivery drone</mark> for the <a class=\"text-link\" href=\"https://suas-competition.org/\" target=\"_blank\" rel=\"noopener\">SUAS ↗</a> competition",
+          "As <mark>CV lead</mark>, I run the software that lets it see",
+        ],
         tags: ["Python", "OpenCV", "Computer Vision"],
         repo: "https://github.com/garethTatum/mfly-auton-cv-mapping-exploration",
         details: [
-          `<b>Detection:</b> Object-detection pipelines that find drop-off coordinates for the ${T.suas} competition`,
-          `<b>Mapping:</b> ${T.ransac} ${T.homography} estimation for outlier-robust alignment and panoramic stitching of aerial images`,
-          "<b>Speed:</b> Parallelized frame capture, preprocessing and stitching across threads to meet real-time runtime limits",
+          "<b>Detection:</b> Built pipelines that find drop-off coordinates",
+          "<b>Mapping:</b> Stitched aerial images into panoramic maps",
+          "<b>Speed:</b> Parallelized the pipeline to run in real time",
         ],
       },
       {
@@ -740,12 +827,16 @@ const SECTIONS = [
         place: "Ann Arbor, MI",
         date: "Sep 2026 – Present",
         link: { href: "https://stemgateway.nasa.gov/s/course-offering/a0BSJ000003r3u5/2026-suits-challenge", label: "NASA SUITS Challenge" },
-        blurb: `Building the voice assistant for astronauts in our entry to NASA's <a class="text-link" href="https://stemgateway.nasa.gov/s/course-offering/a0BSJ000003r3u5/2026-suits-challenge" target="_blank" rel="noopener">SUITS Challenge ↗</a>.`,
+        blurb: [
+          "A Michigan team in NASA's <a class=\"text-link\" href=\"https://stemgateway.nasa.gov/s/course-offering/a0BSJ000003r3u5/2026-suits-challenge\" target=\"_blank\" rel=\"noopener\">SUITS Challenge ↗</a>",
+          "We design <mark>tech for astronauts</mark> on spacewalks",
+          "I'm building their <mark>hands-free voice assistant</mark>",
+        ],
         tags: ["NLP", "Machine Learning", "MPNet", "faster-whisper", "Intent Classification", "Speech-to-Text"], tagLabel: "Focus",
         details: [
-          "<b>Intent model:</b> Fine-tuned MPNet intent classifiers for an astronaut voice assistant, raising accuracy from 79.8% to <mark>91.9%</mark>",
-          "<b>Hard cases:</b> Built an adversarial rephrasing pipeline (indirect phrasing, speech-to-text slips, radio-call context), reaching <mark>97.6%</mark> on hard cases vs. 55.3% for the previous model",
-          "<b>Voice pipeline:</b> Prototyped faster-whisper speech-to-text, intent and slot extraction, and spoken replies",
+          "<b>Intent model:</b> Raised intent accuracy from 79.8% to 91.9%",
+          "<b>Hard cases:</b> Reached 97.6% on tricky phrasings, up from 55.3%",
+          "<b>Voice pipeline:</b> Prototyped the full speech-to-reply loop",
         ],
       },
     ],
@@ -755,12 +846,69 @@ const SECTIONS = [
     label: "Awards",
     icon: "trophy",
     entries: [
-      { title: "Chip the Future Challenge 2026–27", photo: { src: "images/chip-the-future.jpg", alt: "Participants gathered in front of the stage at a SEMI Chip the Future Challenge event", wide: true }, link: { href: "https://semifoundation.org/chip-the-future-challenge/", label: "semifoundation.org" }, by: "SEMI Foundation", blurb: "Stage 2 finalist: <mark>1 of 5 teams</mark> selected in the USA region." },
-      { title: "MHacks 2026, Best Use of Solana", photos: [  { src: "images/mhacks-team.jpg", alt: "Raiana and two teammates hacking at a table of laptops during MHacks" },  { src: "images/mhacks-demo.jpg", alt: "The No Badge Actors demo: Solana DEF CON badges wired to laptops, one screen reading Know who you're paying" }, ], by: "MHacks 2026", blurb: "Won a $1,000 grant for a wallet on the Solana DEF CON badge." },
-      { title: "Dean's List and University Honors", photo: { src: "images/deans-list-convocation-audience.jpg", alt: "Students in navy caps and gowns filling the seats of a domed auditorium at Honors Convocation" }, by: "UMich College of Engineering", blurb: "Earned both every semester." },
-      { title: "William J. Branstrom Freshman Prize", photo: { src: "images/honors-convocation.jpg", alt: "Faculty in academic robes on stage beneath a pipe organ during the University of Michigan Honors Convocation", wide: true }, by: "University of Michigan", blurb: "Given to the top 5% of the freshman class by GPA." },
-      { title: "Valedictorian", by: "Canton High School", blurb: "Ranked 1st of 461 in the Class of 2025." },
-      { title: "Aryabhata Ganit Challenge 2023", photo: { src: "images/aryabhata-ganit-challenge.png", alt: "CBSE press release announcing the results of the Aryabhata Ganit Challenge 2023", wide: true }, by: "CBSE (Merit Certificate)", blurb: "Top 100 in the Chandigarh region (1,700 of 550,000 in India)." },
+      {
+        title: "Chip the Future Challenge 2026–27",
+        photo: { src: "images/chip-the-future.jpg", alt: "Participants gathered in front of the stage at a SEMI Chip the Future Challenge event", wide: true },
+        link: { href: "https://semifoundation.org/chip-the-future-challenge/", label: "semifoundation.org" },
+        by: "SEMI Foundation",
+        blurb: [
+          "An international undergraduate semiconductor research competition",
+          "I lead team Specular, <mark>1 of 5 U.S. finalists</mark>",
+          `Our project makes ${T.rheed} monitoring work in any chamber`,
+        ],
+      },
+      {
+        title: "MHacks 2026, Best Use of Solana",
+        photos: [
+          { src: "images/mhacks-team.jpg", alt: "Raiana and two teammates hacking at a table of laptops during MHacks" },
+          { src: "images/mhacks-demo.jpg", alt: "The No Badge Actors demo: Solana DEF CON badges wired to laptops, one screen reading Know who you're paying" },
+        ],
+        by: "MHacks 2026",
+        blurb: [
+          "Michigan's 24-hour hackathon",
+          "We turned a DEF CON badge into a crypto wallet",
+          "Won <mark>first prize in the Solana track</mark> and a <mark>$1,000 grant</mark>",
+        ],
+      },
+      {
+        title: "Dean's List and University Honors",
+        photo: { src: "images/deans-list-convocation-audience.jpg", alt: "Students in navy caps and gowns filling the seats of a domed auditorium at Honors Convocation" },
+        by: "UMich College of Engineering",
+        blurb: [
+          "Dean's List requires a <mark>term GPA of 3.5 or higher</mark>",
+          "University Honors adds a full graded course load",
+          "Earned both <mark>every semester</mark>",
+        ],
+      },
+      {
+        title: "William J. Branstrom Freshman Prize",
+        photo: { src: "images/honors-convocation.jpg", alt: "Faculty in academic robes on stage beneath a pipe organ during the University of Michigan Honors Convocation", wide: true },
+        by: "University of Michigan",
+        blurb: [
+          "Given to the <mark>top 5%</mark> of the freshman class by GPA",
+          "Recognized at the university's <mark>Honors Convocation</mark>",
+          "Awarded in my first year at Michigan",
+        ],
+      },
+      {
+        title: "Valedictorian",
+        by: "Canton High School",
+        blurb: [
+          "Canton High School, Class of 2025",
+          "Ranked <mark>1st of 461</mark> students",
+          "Graduated with a 4.41 weighted GPA",
+        ],
+      },
+      {
+        title: "Aryabhata Ganit Challenge 2023",
+        photo: { src: "images/aryabhata-ganit-challenge.png", alt: "CBSE press release announcing the results of the Aryabhata Ganit Challenge 2023", wide: true },
+        by: "CBSE (Merit Certificate)",
+        blurb: [
+          "A national math reasoning competition run by CBSE",
+          "<mark>Top 100</mark> in the Chandigarh region",
+          "<mark>Top 1,700 of 550,000</mark> students across India",
+        ],
+      },
     ],
   },
   {
@@ -811,7 +959,6 @@ const ENTRY_ICONS = {
   "Backend + APIs": "chip",
   "Data + DevOps": "case",
   "M-Fly Aerial Mapping": "drone",
-  BallotBack: "check",
   Yoink: "down",
   "Canvas File Grabber": "copy",
   Pixelator: "eye",
@@ -833,49 +980,29 @@ const OVERVIEW = [
     title: "Hi, I'm Raiana",
     short: "About me",
     photo: { src: "images/raiana.jpg", alt: "Raiana smiling outdoors in a black sweater" },
-    info: [["Studying", "CS + EE, Math minor"], ["School", "University of Michigan"]],
+    info: [["Studying", "CS + Math"], ["School", "University of Michigan"]],
     icon: "person",
     blurb:
-      "CS + EE at Michigan. I use computer vision to help grow better semiconductors, build AI and web products, and tutor a lot.",
+      "CS + Math at Michigan. I use computer vision to help grow better semiconductors, build AI and web products, and tutor a lot.",
   },
   {
     title: "By the numbers",
     icon: "trophy",
     stats: [
-      ["4.0", "GPA at UMich"],
-      ["1 of 5", "SEMI U.S. finalists"],
-      ["1st", "MHacks Solana track"],
-      ["240+", "students tutored"],
+      ["3.96 / 4.0", "GPA at UMich"],
+      ["1st of 461", "High school class rank"],
+      ["1590 / 1600", "SAT"],
+      ["25", "Projects built"],
+      ["240+", "Students tutored"],
     ],
   },
 ];
 
+// patch notes on the front page: just a list, not a link
 const NEWS = [
-  {
-    title: "Chip the Future finalist",
-    date: "Fall 2026",
-    icon: "chip",
-    link: { href: "https://semifoundation.org/chip-the-future-challenge/", label: "semifoundation.org" },
-    photo: { src: "images/chip-the-future.jpg", alt: "Participants gathered in front of the stage at a SEMI Chip the Future Challenge event", wide: true },
-    blurb: "LatticeLock is <mark>1 of 5 U.S. finalists</mark> in SEMI's Chip the Future Challenge." },
-  {
-    title: "Joined Autonomous MBE",
-    photos: [
-      { src: "images/rheed.jpg", alt: "Green RHEED diffraction pattern on a phosphor screen, with labels 10^-7, 10^-4, 0.1, 0.2 and 0.3" },
-      { src: "images/mbe-lab.jpg", alt: "Raiana at a desk in the MBE lab, with the growth chamber behind her" },
-    ],
-    date: "Sep 2026", icon: "flask", blurb: "Started research on computer vision for semiconductor growth." },
-  { title: "Peer tutor at ECAS", photo: { src: "images/ecas.jpg", alt: "Students talking through an ME360 circuits problem at a whiteboard during a tutoring session", wide: true }, date: "Sep 2026", icon: "board", blurb: "Tutoring first-years in EECS 280, EECS 203, MATH 215 and more." },
-  { title: "Two performance awards", photo: { src: "images/dakdan-award.jpg", alt: "Sports Media certificate of outstanding performance presented to Raiana Ratti, dated 07/31/2026", wide: true }, date: "Jul 2026", icon: "trophy", blurb: "Outstanding Performance at Dakdan in June and July." },
-  { title: "CV concept sessions", photo: { src: "images/mfly-team.jpg", alt: "The M-Fly team in navy M-Fly polos, posed on stone steps in front of a campus building", wide: true }, date: "Apr 2026", icon: "drone", blurb: "Started weekly CV lessons for new M-Fly members." },
-  {
-    title: "MHacks 2026 winner",
-    photos: [
-      { src: "images/mhacks-team.jpg", alt: "Raiana and two teammates hacking at a table of laptops during MHacks" },
-      { src: "images/mhacks-demo.jpg", alt: "The No Badge Actors demo: Solana DEF CON badges wired to laptops, one screen reading Know who you're paying" },
-    ],
-    date: "2026", icon: "trophy", blurb: "Best Use of Solana, plus a $1,000 grant." },
-  { title: "Branstrom Prize", photo: { src: "images/honors-convocation.jpg", alt: "Faculty in academic robes on stage beneath a pipe organ during the University of Michigan Honors Convocation", wide: true }, date: "2026", icon: "star", blurb: "For the top 5% of the freshman class by GPA." },
+  { title: "Chip the Future finalist", date: "Fall 2026" },
+  { title: "Joined Autonomous MBE", date: "Sep 2026" },
+  { title: "Peer tutor at ECAS", date: "Sep 2026" },
 ];
 
 // ---------- github projects ----------
@@ -922,61 +1049,62 @@ const MORE_PROJECTS = [
     group: "Featured",
     title: "M-Fly Aerial Mapping",
     photo: { src: "images/mfly-aerial-mapping.jpg", alt: "Aerial map of a park stitched together from M-Fly drone camera frames", wide: true },
-    blurb: "Stitches live drone camera frames into one aerial map for M-Fly's autonomous drone.",
+    blurb: [
+      "Turns live drone footage into <mark>one aerial map</mark>",
+      "Built for M-Fly's autonomous competition drone",
+      "Stays aligned even when many feature matches are wrong",
+    ],
     tags: ["Python", "OpenCV", "NumPy"],
     repo: "https://github.com/garethTatum/mfly-auton-cv-mapping-exploration",
     details: [
       "<b>Capture:</b> Reads frames from the drone's camera with OpenCV",
-      `<b>Alignment:</b> ${T.ransac} ${T.homography} estimation keeps bad feature matches from warping the map`,
-      "<b>Stitching:</b> Combines aligned frames into one panoramic map of the field",
-    ],
-  },
-  {
-    group: "More builds",
-    title: "BallotBack",
-    blurb: "Shows voters who's on their local ballot, what they stand for and how incumbents have voted.",
-    tags: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL", "Tailwind"],
-    link: { href: "https://ballot-back.vercel.app", label: "ballot-back.vercel.app" },
-    repo: GH + "ballot-back",
-    photo: shot("ballotback.jpg", "BallotBack's home page", { wide: true }),
-    details: [
-      "<b>Data:</b> Real election data from Google Civic and legislative records from Legistar",
-      "<b>Summaries:</b> Plain-language summaries of legislation so candidates are easy to compare",
-      "<b>Quiz:</b> An issue quiz, weighted by importance, that scores how well each candidate aligns",
-      "<b>Guide:</b> A printable voter guide plus a calendar of election dates and deadlines",
+      `<b>Alignment:</b> Aligns frames with ${T.ransac} ${T.homography} estimation`,
+      "<b>Stitching:</b> Blends aligned frames into one panorama",
     ],
   },
   {
     group: "More builds",
     title: "Yoink",
     photo: { src: "images/yoink.png", alt: "Terminal showing the output of yoink --help, with its options and download and formats commands", wide: true },
-    blurb: "A personal command-line tool for saving YouTube audio and video.",
+    blurb: [
+      "A command-line tool for <mark>saving YouTube audio and video</mark>",
+      "One command picks a quality preset and downloads",
+      "No websites, no ads",
+    ],
     tags: ["Python", "Typer", "yt-dlp", "ffmpeg"],
     repo: GH + "youtube-downloader-yoink",
     details: [
-      "<b>Presets:</b> Best video, 1080p, 720p, best audio or mp3",
-      "<b>Setup:</b> Installs as a global command with pipx",
-      "<b>Local:</b> Runs only on your own machine, on purpose",
+      "<b>CLI:</b> Built the commands with Typer",
+      "<b>Download:</b> Fetches media with yt-dlp and converts it with ffmpeg",
+      "<b>Presets:</b> Offers best video, 1080p, 720p, best audio and mp3",
+      "<b>Install:</b> Installs as a global command with pipx",
     ],
   },
   {
     group: "More builds",
     title: "Canvas File Grabber",
     photo: { src: "images/canvas-file-grabber.jpg", alt: "Canvas File Grabber listing courses, with one opened to show its homework folders and PDFs", wide: true },
-    blurb: "A desktop app that downloads just the course files you want from Canvas.",
+    blurb: [
+      "Downloads <mark>just the course files you want</mark> from Canvas",
+      "Covers every class you've ever taken",
+      "Works with school SSO and <mark>never sees your password</mark>",
+    ],
     tags: ["Python", "JavaScript", "HTML/CSS"],
     repo: GH + "canvas-file-grabber",
     details: [
-      "<b>Login:</b> Real browser login that works with school SSO and one-time codes, and never sees your password",
-      "<b>Browse:</b> Every course, current and past, in a folder browser",
-      "<b>Filter:</b> Pick file types like pdf, pptx or docx, or grab everything",
-      "<b>Release:</b> Ready-to-run apps for Windows, macOS and Linux",
+      "<b>Login:</b> Signs in through a real browser, so SSO and one-time codes work",
+      "<b>Browse:</b> Lists every course, current and past, in a folder browser",
+      "<b>Release:</b> Ships ready-to-run apps for Windows, macOS and Linux",
     ],
   },
   {
     group: "More builds",
     title: "Pixelator",
-    blurb: "Turns a photo of a real room into a pixel-art scene with a video-game feel.",
+    blurb: [
+      "Turns a photo of a room into <mark>video-game pixel art</mark>",
+      "Four looks: arcade, simple, dithered and Game Boy",
+      "No AI models or network calls",
+    ],
     tags: ["Python", "HTML"],
     repo: GH + "pixelator",
     photos: [
@@ -986,30 +1114,38 @@ const MORE_PROJECTS = [
       shot("pixelator-readme_arcade.png", "The same basement as arcade-style pixel art", { pixel: true }),
     ],
     details: [
-      "<b>Local:</b> No APIs, network calls or ML models",
-      "<b>Styles:</b> Looks like arcade, simple, dithered and Game Boy",
-      "<b>Control:</b> You choose the pixel dimensions",
+      "<b>Local:</b> Processes images in Python, with no APIs or ML models",
+      "<b>Control:</b> Lets you choose the pixel dimensions",
+      "<b>Styles:</b> Applies one of four pixel-art styles",
     ],
   },
   {
     group: "More builds",
     title: "ASCII Art Generator",
-    blurb: "Converts any image into ASCII art, right in the browser.",
+    blurb: [
+      "Converts any image into <mark>ASCII art</mark> in the browser",
+      "Choose the characters, width and color",
+      "Download as text or an image",
+    ],
     tags: ["JavaScript", "HTML/CSS", "Python"],
     link: { href: "https://ascii-art-generator-tiah.vercel.app", label: "ascii-art-generator.vercel.app" },
     repo: GH + "ascii-art-generator",
     photo: shot("ascii.jpg", "A photo converted into ASCII art in the generator", { wide: true }),
     details: [
-      "<b>Characters:</b> Your own character set, or one of four presets",
-      "<b>Size:</b> Anywhere from 40 to 300 characters wide",
-      "<b>Color:</b> Optional mode that tints each character with its pixel's color",
-      "<b>Export:</b> Download as .txt or .png, or use the Python command-line version",
+      "<b>Characters:</b> Uses your own character set or one of four presets",
+      "<b>Size:</b> Renders 40 to 300 characters wide",
+      "<b>Color:</b> Tints each character with its pixel's color",
+      "<b>Export:</b> Saves as .txt or .png",
     ],
   },
   {
     group: "More builds",
     title: "CV Playground",
-    blurb: "Small desktop tools for trying out classic computer-vision techniques.",
+    blurb: [
+      "Small desktop apps for <mark>classic computer vision</mark>",
+      "Match features, segment images or sketch your webcam",
+      "Built for learning by tweaking things live",
+    ],
     tags: ["Python", "OpenCV", "NumPy", "Tkinter"],
     repo: GH + "cv-playground",
     photos: [
@@ -1017,15 +1153,20 @@ const MORE_PROJECTS = [
       shot("cvp-segmentation.jpg", "Watershed segmentation splitting an image into regions"),
     ],
     details: [
-      "<b>Matching:</b> ORB feature matching between two images",
-      "<b>Segmentation:</b> Splits an image into regions with the watershed algorithm",
-      "<b>Filters:</b> Grayscale, pencil sketch and a live webcam filter",
+      "<b>Matching:</b> Matches ORB features between two images",
+      "<b>Segmentation:</b> Segments images with the watershed algorithm",
+      "<b>Filters:</b> Runs grayscale, sketch and live webcam filters",
+      "<b>UI:</b> Wraps each tool in a Tkinter window",
     ],
   },
   {
     group: "More builds",
     title: "pixel-github",
-    blurb: "A browser extension that gives GitHub a pixelated, video-game look.",
+    blurb: [
+      "A browser extension that makes GitHub <mark>look like a video game</mark>",
+      "Arcade fonts, chunky shadows and a pink contribution graph",
+      "Pick a preset or edit every color",
+    ],
     tags: ["JavaScript", "CSS", "HTML"],
     repo: GH + "pixel-github",
     photos: [
@@ -1033,22 +1174,25 @@ const MORE_PROJECTS = [
       shot("pixel-github-repo.jpg", "A GitHub repository page in the pixel Bubblegum theme"),
     ],
     details: [
-      "<b>Look:</b> Square corners, chunky shadows, arcade fonts, a pink contribution graph and a pixel cursor",
-      "<b>Themes:</b> Presets like Handheld and Bubblegum, with every color editable",
-      "<b>Browsers:</b> Chrome, Edge, Brave, Arc and Firefox",
+      "<b>Styling:</b> Restyles GitHub's pages with injected CSS",
+      "<b>Themes:</b> Ships presets with every color editable",
+      "<b>Browsers:</b> Works in Chrome, Edge, Brave, Arc and Firefox",
     ],
   },
   {
     group: "More builds",
     title: "Pause 'n Play",
     photo: { src: "images/pause-n-play.png", alt: "The Pause \'n Play popup with four tabs, a lecture set as primary and a lofi stream as secondary", wide: true },
-    blurb: "A browser extension that links two tabs so one plays whenever the other stops.",
+    blurb: [
+      "A browser extension that <mark>links two tabs</mark>",
+      "Pause a lecture and your music picks right back up",
+      "Works with YouTube and Spotify Web",
+    ],
     tags: ["JavaScript", "HTML/CSS"],
     repo: GH + "pause-n-play",
     details: [
-      "<b>How:</b> When the primary tab's audio stops, the secondary tab resumes right where it left off",
-      "<b>Sites:</b> Works with standard audio and video, including YouTube and Spotify Web",
-      "<b>Smooth:</b> A 400 ms debounce stops flicker while seeking or buffering",
+      "<b>Detection:</b> Watches the primary tab's audio and resumes the secondary tab",
+      "<b>Smooth:</b> Waits 400 ms so seeking and buffering don't cause flicker",
       "<b>Private:</b> Runs entirely on your machine",
     ],
   },
@@ -1056,20 +1200,27 @@ const MORE_PROJECTS = [
     group: "More builds",
     title: "Symbol Writer",
     photo: { src: "images/symbol-writer.png", alt: "The Symbol Writer popup listing Greek letter shortcuts like /alpha and /beta" },
-    blurb: "Type Google Docs equation shortcuts like /alpha anywhere on the web and get real symbols.",
+    blurb: [
+      "Type shortcuts like /alpha and get <mark>real symbols</mark>",
+      "Works in any text box on the web",
+      "Uses the same names as Google Docs equations",
+    ],
     tags: ["JavaScript", "HTML/CSS"],
     repo: GH + "symbol-writer",
     details: [
-      "<b>Anywhere:</b> Docs, Slides, Gmail, notes apps and any other text box",
-      "<b>Shortcuts:</b> The same names as the Google Docs equation editor, so /pi → π and /Pi → Π",
-      "<b>Accents:</b> /vec, /bar and /hat go on the characters around them",
-      "<b>Safe:</b> Leaves normal slashes and URLs alone, and undo brings the shortcut back",
+      "<b>Shortcuts:</b> Uses the Docs equation names, so /pi becomes π",
+      "<b>Accents:</b> Places /vec, /bar and /hat on the characters around them",
+      "<b>Safe:</b> Skips URLs and plain slashes",
     ],
   },
   {
     group: "More builds",
     title: "Everything PDF",
-    blurb: "A website for everything you'd want to do with a PDF, all in your browser.",
+    blurb: [
+      "Merge, split, edit, sign and convert PDFs <mark>in your browser</mark>",
+      "Your files <mark>never leave your computer</mark>",
+      "Works offline and handles many files at once",
+    ],
     tags: ["TypeScript", "JavaScript"],
     link: { href: "https://everything-pdf-aqh.pages.dev", label: "everything-pdf.pages.dev" },
     repo: GH + "everything-pdf",
@@ -1078,37 +1229,45 @@ const MORE_PROJECTS = [
       shot("everything-pdf-merge.jpg", "Everything PDF's merge tool"),
     ],
     details: [
-      "<b>Tools:</b> Merge, split, edit, redact, sign, fill, compress, OCR and convert",
-      "<b>Private:</b> Files are processed in the browser and never uploaded",
-      "<b>Offline:</b> Works offline after the first visit",
-      "<b>Batch:</b> Run any tool on many files at once with saved recipes",
+      "<b>Private:</b> Processes every file in the browser, never on a server",
+      "<b>Offline:</b> Keeps working without a connection after the first load",
+      "<b>Batch:</b> Runs saved recipes across many files",
     ],
   },
   {
     group: "Small projects",
     title: "synx",
     photo: { src: "images/synx.png", alt: "Terminal showing synx explaining each token on line 45 of a Python file", wide: true },
-    blurb: "A command-line tool that explains every token on a line of code, without AI.",
+    blurb: [
+      "Explains <mark>every token</mark> on a line of code",
+      "Covers keywords and the packages you have installed",
+      "No AI, <mark>fully offline</mark>",
+    ],
     tags: ["Python"],
     repo: GH + "synx",
     details: [
-      "<b>Input:</b> A file and a line number, a range of lines or stdin",
-      "<b>Keywords:</b> Explained from a bundled knowledge base",
-      "<b>Calls:</b> Explained by inspecting the packages you actually have installed",
-      "<b>Offline:</b> No LLM, no API calls, no network",
+      "<b>Input:</b> Takes a file and line, a range of lines or stdin",
+      "<b>Keywords:</b> Explains keywords from a bundled knowledge base",
+      "<b>Calls:</b> Inspects your installed packages to explain function calls",
     ],
   },
   {
     group: "Small projects",
     title: "Christmas Chase",
     photo: { src: "images/christmas-chase.mp4", video: true, poster: "images/christmas-chase-poster.jpg", alt: "Gameplay: a girl in a red hood runs through a snowy pink forest dodging snowballs" },
-    blurb: "An endless winter runner in the browser: run, jump and dodge snowballs.",
+    blurb: [
+      "An <mark>endless winter runner</mark> in the browser",
+      "Run, jump and dodge snowballs in a pink forest",
+      "Parallax scenery gives the forest depth",
+    ],
     tags: ["JavaScript", "HTML5 Canvas"],
+    link: { href: "https://christmas-chase.raianaratti.workers.dev/", label: "christmas-chase.workers.dev" },
     repo: GH + "christmas-chase",
     details: [
-      "<b>Animation:</b> Sprite-sheet states for breathing, walking, running, jumping and attacking",
-      "<b>Depth:</b> Parallax-scrolling background and foreground",
-      "<b>Obstacles:</b> Snowballs that spawn with random speed and height",
+      "<b>Animation:</b> Animates sprite-sheet states for walking, running, jumping and more",
+      "<b>Depth:</b> Scrolls the background and foreground in parallax",
+      "<b>Obstacles:</b> Spawns snowballs at random speeds and heights",
+      "<b>Engine:</b> Draws everything on an HTML5 canvas",
     ],
   },
   {
@@ -1116,96 +1275,136 @@ const MORE_PROJECTS = [
     title: "F2 Secure (code)",
     photo: { src: "images/f2-secure.png", alt: "The F2 Secure logo: a red dot inside a black ring" },
     short: "F2 Secure",
-    blurb: "The face-recognition pipeline behind F2 Secure: detect faces, embed them, find matches.",
+    blurb: [
+      "The <mark>face-recognition pipeline</mark> behind F2 Secure",
+      "Finds faces, embeds them and looks up the closest match",
+      "Identifies a person in <mark>under 300 ms</mark>",
+    ],
     tags: ["Python", "OpenCV", "PostgreSQL", "pgvector"],
     repo: GH + "f2-secure",
     details: [
       "<b>Detection:</b> Finds and crops faces with OpenCV",
       "<b>Embeddings:</b> Turns each face into a vector",
-      "<b>Matching:</b> Stores vectors in PostgreSQL with pgvector and finds the closest face",
+      "<b>Matching:</b> Finds the closest face in PostgreSQL with pgvector",
     ],
   },
   {
     group: "Small projects",
     title: "2048",
     photo: { src: "images/2048-video.mp4", video: true, poster: "images/2048-poster.jpg", alt: "Gameplay: element tiles like helium slide and merge into heavier elements" },
-    blurb: "The 2048 sliding-tile puzzle in Python, with a periodic-table twist.",
+    blurb: [
+      "The sliding-tile puzzle with a <mark>periodic-table twist</mark>",
+      "Merge elements into heavier ones and climb the table",
+      "Tiles glide smoothly into place",
+    ],
     tags: ["Python", "Pygame"],
+    link: { href: "https://2048.raianaratti.workers.dev/", label: "2048.workers.dev" },
     repo: GH + "2048",
     details: [
-      "<b>Moves:</b> Full sliding and merging in all four directions",
-      "<b>Feel:</b> Tiles animate into place instead of snapping",
-      "<b>Endings:</b> Win and lose screens",
+      "<b>Moves:</b> Slides and merges tiles in all four directions",
+      "<b>Feel:</b> Animates tiles into place instead of snapping",
+      "<b>Endings:</b> Shows win and lose screens",
     ],
   },
   {
     group: "Small projects",
     title: "Spaceship Battle",
-    blurb: "A Space Invaders-style shooter in Python.",
+    blurb: [
+      "A <mark>space shooter</mark> set above Earth",
+      "Blast the UFO before it drops too close",
+      "Every hit sends it somewhere new",
+    ],
     tags: ["Python", "Pygame"],
     repo: GH + "spaceship-battle",
     photo: { src: "images/spaceship-battle.mp4", video: true, poster: "images/spaceship-battle-poster.jpg", alt: "Gameplay: the player's spaceship firing at a UFO above Earth", wide: true },
     details: [
-      "<b>Controls:</b> Fly in any direction and fire with Space",
-      "<b>Enemy:</b> A UFO that sweeps side to side and drops closer each pass",
-      "<b>Hits:</b> Circle collision detection, and the UFO respawns somewhere new",
+      "<b>Controls:</b> Flies in any direction and fires with Space",
+      "<b>Hits:</b> Detects hits with circle collisions",
+      "<b>Respawn:</b> Moves the UFO to a random spot after each hit",
     ],
   },
   {
     group: "Small projects",
     title: "Flappy Ghost",
-    blurb: "Flappy Bird, but pink and with a cute ghost.",
+    blurb: [
+      "Guide a <mark>cute ghost</mark> through pink pipes",
+      "Press any key to flap",
+      "Restart instantly and beat your best run",
+    ],
     tags: ["Python", "Pygame"],
+    link: { href: "https://flappy-ghost.raianaratti.workers.dev/", label: "flappy-ghost.workers.dev" },
     repo: GH + "flappy-ghost",
     photo: { src: "images/flappy-ghost.mp4", video: true, poster: "images/flappy-ghost-poster.jpg", alt: "Gameplay: a little ghost flaps between pink pipes in a misty cave", wide: true },
     details: [
-      "<b>Physics:</b> Gravity pulls you down and any key flaps you up",
-      "<b>Pipes:</b> Two pipe pairs with random gaps",
-      "<b>Restart:</b> Enter or the Restart button",
+      "<b>Physics:</b> Pulls the ghost down every frame and lifts it on any key",
+      "<b>Pipes:</b> Cycles two pipe pairs with random gaps",
+      "<b>Restart:</b> Resets with Enter or the Restart button",
     ],
   },
   {
     group: "Small projects",
     title: "Rock Paper Scissors",
     photo: { src: "images/rock-paper-scissors.mp4", video: true, poster: "images/rock-paper-scissors.png", alt: "Gameplay: picking rock, paper or scissors against the computer as the score updates" },
-    blurb: "Rock, paper, scissors against a bot, with a score that survives reloads.",
+    blurb: [
+      "Rock, paper, scissors against the computer",
+      "Your <mark>score survives reloads</mark>",
+      "Play with keys or let Auto Play take over",
+    ],
     tags: ["JavaScript", "HTML/CSS"],
     repo: GH + "rock-paper-scissors",
-    details: ["<b>Shortcuts:</b> Press r, p or s to play", "<b>Auto Play:</b> Lets the game play itself", "<b>Score:</b> Saved with localStorage"],
+    details: [
+      "<b>Shortcuts:</b> Listens for r, p and s keypresses",
+      "<b>Auto Play:</b> Picks moves for you on repeat",
+      "<b>Score:</b> Saves the score in localStorage",
+    ],
   },
   {
     group: "Small projects",
     title: "To-Do List",
     photo: { src: "images/todo-list.mp4", video: true, poster: "images/todo-list.png", alt: "Adding tasks with due dates to the To-Do List and deleting them" },
-    blurb: "A simple to-do list with due dates that stays saved.",
+    blurb: [
+      "A simple to-do list with <mark>due dates</mark>",
+      "Pick dates from a built-in calendar",
+      "Delete tasks as you finish them",
+    ],
     tags: ["JavaScript", "HTML/CSS"],
     repo: GH + "todo-list",
-    details: ["<b>Add:</b> A task name and a due date from a built-in calendar", "<b>Done:</b> Delete tasks as you finish them", "<b>Simple:</b> No dependencies, runs right in the browser"],
+    details: [
+      "<b>Dates:</b> Uses the browser's built-in date picker",
+      "<b>Simple:</b> Runs in the browser with no dependencies",
+    ],
   },
   {
     group: "Small projects",
     title: "lil todo list",
-    blurb: "A cute pixel-art to-do journal, with a bunny in a red scarf keeping you on track.",
+    blurb: [
+      "A <mark>pixel-art to-do journal</mark> with a bunny guide",
+      "Separate books, each with its own cover",
+      "Flip pages and drag tasks into order",
+    ],
     tags: ["JavaScript", "HTML/CSS"],
     repo: GH + "lil-todo-list",
     photos: [shot("lil-todo-top.jpg", "The bookshelf of colored to-do books"), shot("lil-todo-bottom.jpg", "An open to-do book with tasks")],
     details: [
-      "<b>Books:</b> Separate books, each with its own title and cover color",
-      "<b>Pages:</b> Each list is a page you flip with tabs, arrow keys or a swipe",
-      "<b>Tasks:</b> Section titles, subtasks and drag-to-reorder",
-      "<b>Saved:</b> Everything stays in your browser",
+      "<b>Pages:</b> Turns each list into a page you can flip",
+      "<b>Tasks:</b> Supports section titles, subtasks and drag-to-reorder",
+      "<b>Saved:</b> Stores everything in your browser",
     ],
   },
   {
     group: "Small projects",
     title: "GPS App",
     photo: { src: "images/gps-app.png", alt: "A* route on North Campus from GGBL to LayLab, highlighted through EECS", wide: true },
-    blurb: "Finds a route between North Campus buildings with A* search.",
+    blurb: [
+      "Finds routes between <mark>North Campus buildings</mark>",
+      "Uses A* search over a map of the campus",
+      "Highlights the path between any two buildings",
+    ],
     tags: ["Python"],
     repo: GH + "GPS_app",
     details: [
-      "<b>Map:</b> Building locations from a GeoJSON file of North Campus",
-      "<b>Search:</b> A* pathfinding over a graph of building connections",
+      "<b>Map:</b> Loads building locations from a GeoJSON file",
+      "<b>Search:</b> Runs A* over a graph of building connections",
     ],
   },
 ];
@@ -1236,7 +1435,6 @@ LEVELS.forEach((l) => (l.kicker = "World map"));
 
 const SCREENS = {
   overview: { title: "Raiana", kicker: "Player 1", icon: "person", entries: OVERVIEW },
-  recent: { title: "Patch notes", kicker: "v2026.12", icon: "news", entries: NEWS },
 };
 
 const INFO = [
@@ -1250,7 +1448,9 @@ const linkHtml = (l) => `<a class="text-link" href="${l.href}" target="_blank" r
 
 const iconFor = (e, l) => e.icon || ENTRY_ICONS[shortName(e.title)] || l.icon;
 const tagsHtml = (tags) => (tags ? `<div class="tags">${tags.map((t) => `<span>${t}</span>`).join("")}</div>` : "");
-const listHtml = (items) => (items ? `<ul class="list">${items.map((b) => `<li>${b}</li>`).join("")}</ul>` : "");
+// a description is either one sentence or a list of them
+const leadHtml = (b) =>
+  !b ? "" : Array.isArray(b) ? `<ul class="list detail__lead">${b.map((t) => `<li>${t}</li>`).join("")}</ul>` : `<p class="detail__lead">${b}</p>`;
 // a photo, or a muted looping clip (paused with controls when motion is reduced)
 const mediaHtml = (m, cls = "") => {
   const c = [cls, m.pixel ? "is-pixel" : ""].filter(Boolean).join(" ");
@@ -1288,7 +1488,7 @@ syncTheme();
 document.querySelectorAll("[data-sprite]").forEach((el) => {
   el.innerHTML = `<span class="f1">${pixelSvg(ICONS.walkA, "", true)}</span><span class="f2">${pixelSvg(ICONS.walkB, "", true)}</span>`;
 });
-document.getElementById("notes").innerHTML = NEWS.slice(0, 3)
+document.getElementById("notes").innerHTML = NEWS
   .map(
     (n, i) => `<span class="note" style="--i:${i}">
       <span class="note__plus">+</span>
@@ -1537,7 +1737,6 @@ function select(i, focus) {
   // each bullet (or stat) hangs off the main card as its own card
   const leaves = [
     ...[...(e.facts || []), ...(e.details || []), ...(e.list || [])].map(leafParts),
-    ...(e.stats || []).map(([b, s]) => ({ label: s, body: `<span class="leaf__big">${b}</span>` })),
   ];
   const n = leaves.length;
   const max = fitPerRow();
@@ -1550,9 +1749,10 @@ function select(i, focus) {
     <svg class="strings" aria-hidden="true"></svg>
     <section class="hub">
       <h3>${e.title}</h3>
-      ${e.blurb ? `<p class="detail__lead">${e.blurb}</p>` : ""}
+      ${leadHtml(e.blurb)}
       ${e.photo ? mediaHtml(e.photo, `detail__photo${e.photo.wide ? " detail__photo--wide" : ""}`) : ""}
       ${e.photos ? `<div class="detail__photos">${e.photos.map((ph) => mediaHtml(ph)).join("")}</div>` : ""}
+      ${e.stats ? statsHtml(e.stats) : ""}
       ${info.length ? `<dl class="info">${info.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` : ""}
       ${e.blurb ? "" : tagsHtml(e.tags)}
     </section>

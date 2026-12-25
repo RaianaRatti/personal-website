@@ -522,10 +522,6 @@ svg.ico rect.ico__p {
   font-size: 0.85rem;
   white-space: nowrap;
 }
-.save:hover .note {
-  animation: nudge 0.45s steps(2, end);
-  animation-delay: calc(var(--i) * 0.08s);
-}
 
 /* ---------- world map ---------- */
 .map {
@@ -1000,14 +996,6 @@ li + li .item {
   text-transform: uppercase;
   white-space: nowrap;
 }
-.leaf__big {
-  display: block;
-  color: var(--ink);
-  font-size: 2rem;
-  font-weight: 600;
-  line-height: 1.1;
-  text-align: center;
-}
 
 
 
@@ -1044,11 +1032,24 @@ li + li .item {
   height: 6px;
   background: var(--ink);
 }
+.detail__lead.list {
+  margin-top: 18px;
+}
+.leaf .list {
+  margin-top: 6px;
+}
+.leaf .list li + li {
+  margin-top: 4px;
+}
 .list b {
   color: var(--ink);
   font-weight: 600;
 }
 
+.hub .statrows {
+  margin-top: 24px;
+  font-size: 1.1rem;
+}
 .statrows div {
   display: flex;
   align-items: baseline;
@@ -1156,11 +1157,6 @@ mark {
 @keyframes fill {
   from {
     visibility: hidden;
-  }
-}
-@keyframes nudge {
-  50% {
-    translate: 6px 0;
   }
 }
 @keyframes draw {
