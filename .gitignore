@@ -1,0 +1,16 @@
+files/raiana-ratti-umich-transcript.pdf
+# LaTeX build leftovers (auto-cleaned by .vscode/settings.json, ignored just in case)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+
+# python
+.venv/
+__pycache__/

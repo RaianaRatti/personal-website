@@ -1,0 +1,23 @@
+{
+  // LaTeX Workshop: after every successful build, delete the intermediate files
+  // so only the .tex and .pdf are left in files/
+  "latex-workshop.latex.autoClean.run": "onBuilt",
+  "latex-workshop.latex.clean.method": "glob",
+  "latex-workshop.latex.clean.fileTypes": [
+    "*.aux",
+    "*.bbl",
+    "*.blg",
+    "*.fdb_latexmk",
+    "*.fls",
+    "*.log",
+    "*.nav",
+    "*.out",
+    "*.snm",
+    "*.synctex.gz",
+    "*.synctex(busy)",
+    "*.synctex.gz(busy)",
+    "*.toc",
+    "*.vrb",
+    "*.xdv"
+  ]
+}

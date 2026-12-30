@@ -266,6 +266,20 @@ const ICONS = {
     "########....",
     "............",
   ],
+  doc: [
+    ".#######....",
+    ".#.....##...",
+    ".#.....#.#..",
+    ".#.....####.",
+    ".#........#.",
+    ".#.######.#.",
+    ".#........#.",
+    ".#.######.#.",
+    ".#........#.",
+    ".#.####...#.",
+    ".#........#.",
+    ".##########.",
+  ],
   close: [
     "##........##",
     "###......###",
@@ -448,7 +462,7 @@ const SECTIONS = [
     label: "Education",
     icon: "cap",
     stats: [
-      ["3.96", "UMich GPA"],
+      ["3.95", "UMich GPA"],
       ["1/461", "class rank"],
       ["1590", "SAT"],
       ["top 5%", "Branstrom Prize"],
@@ -466,7 +480,7 @@ const SECTIONS = [
           "Also doing research, leading CV on a drone team and tutoring",
         ],
         facts: [
-          "<b>GPA:</b> <mark>3.96 / 4.0</mark>",
+          "<b>GPA:</b> <mark>3.95 / 4.0</mark>",
           `<b>Awards:</b> ${listHtml(["Dean's List, every semester", "University Honors, every semester", "William J. Branstrom Freshman Prize"])}`,
           `<b>Coursework:</b> ${listHtml([
             "Multivariable and Vector Calculus (MATH 215)",
@@ -989,7 +1003,7 @@ const OVERVIEW = [
     title: "By the numbers",
     icon: "trophy",
     stats: [
-      ["3.96 / 4.0", "GPA at UMich"],
+      ["3.95 / 4.0", "GPA at UMich"],
       ["1st of 461", "High school class rank"],
       ["1590 / 1600", "SAT"],
       ["25", "Projects built"],
@@ -1938,3 +1952,112 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   };
   setTimeout(tick, 400);
 }
+
+// ---------- document viewer: resume/transcript drawn in-page with PDF.js ----------
+const viewer = document.getElementById("viewer");
+const viewerPages = document.getElementById("viewer-pages");
+const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+let pdfjsReady = null;
+let viewerOpener = null;
+let viewerJob = 0;
+
+const loadPdfjs = () =>
+  (pdfjsReady ??= new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = PDFJS + "pdf.min.js";
+    s.onload = () => {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.js";
+      resolve(pdfjsLib);
+    };
+    s.onerror = () => {
+      pdfjsReady = null;
+      reject(new Error("pdf.js failed to load"));
+    };
+    document.head.appendChild(s);
+  }));
+
+// menu entries; any link with a matching data-doc opens the viewer on that one
+const DOCS = [
+  ["Resume", "files/raiana-ratti-resume.pdf"],
+  ["UMich transcript", "files/raiana-ratti-umich-transcript-redacted.pdf"],
+];
+const viewerMenu = document.getElementById("viewer-menu");
+viewerMenu.innerHTML = DOCS.map(
+  ([name], i) => `<li><button type="button" class="item" data-i="${i}">
+    <span class="sel">${pixelSvg(ICONS.right)}</span>
+    ${pixelSvg(ICONS.doc, "item__icon")}
+    <span class="item__name">${name}</span>
+  </button></li>`
+).join("");
+const viewerItems = [...viewerMenu.querySelectorAll(".item")];
+let viewerCurrent = 0;
+
+async function showDoc(i, focus) {
+  const job = ++viewerJob;
+  const [name, href] = DOCS[i];
+  viewerCurrent = i;
+  viewerItems.forEach((b, j) => b.setAttribute("aria-current", j === i ? "true" : "false"));
+  if (focus) viewerItems[i].focus();
+  document.getElementById("viewer-download").href = href;
+  viewerPages.scrollTop = 0;
+  viewerPages.innerHTML = `<p class="viewer__status">Loading...</p>`;
+  try {
+    const lib = await loadPdfjs();
+    const pdf = await lib.getDocument(href).promise;
+    if (job !== viewerJob) return;
+    viewerPages.innerHTML = "";
+    const width = Math.min(viewerPages.clientWidth - 32, 900);
+    const dpr = window.devicePixelRatio || 1;
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const page = await pdf.getPage(n);
+      if (job !== viewerJob) return;
+      const vp = page.getViewport({ scale: (width / page.getViewport({ scale: 1 }).width) * dpr });
+      const canvas = document.createElement("canvas");
+      canvas.className = "viewer__page";
+      canvas.width = vp.width;
+      canvas.height = vp.height;
+      canvas.style.aspectRatio = `${vp.width} / ${vp.height}`;
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", `${name}, page ${n} of ${pdf.numPages}`);
+      viewerPages.appendChild(canvas);
+      await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+    }
+  } catch {
+    if (job !== viewerJob) return;
+    viewerPages.innerHTML = `<p class="viewer__status">Couldn't show this here. <a class="text-link" href="${href}" target="_blank" rel="noopener">Open the PDF</a> instead.</p>`;
+  }
+}
+
+function openDoc(link) {
+  viewerOpener = link;
+  viewer.showModal();
+  showDoc(Math.max(0, DOCS.findIndex(([name]) => name === link.dataset.doc)));
+}
+
+viewerMenu.addEventListener("click", (ev) => {
+  const b = ev.target.closest(".item");
+  if (b && Number(b.dataset.i) !== viewerCurrent) showDoc(Number(b.dataset.i));
+});
+viewer.addEventListener("keydown", (ev) => {
+  const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+  if (!(ev.key in keys) || ev.target.closest(".viewer__pages")) return;
+  ev.preventDefault();
+  showDoc((viewerCurrent + keys[ev.key] + DOCS.length) % DOCS.length, true);
+});
+
+document.querySelectorAll("[data-doc]").forEach((a) =>
+  a.addEventListener("click", (ev) => {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return; // let new-tab clicks through
+    ev.preventDefault();
+    openDoc(a);
+  })
+);
+document.getElementById("viewer-close").addEventListener("click", () => viewer.close());
+viewer.addEventListener("click", (ev) => {
+  if (ev.target === viewer) viewer.close();
+});
+viewer.addEventListener("close", () => {
+  viewerJob++;
+  viewerPages.innerHTML = "";
+  if (viewerOpener) viewerOpener.focus();
+});

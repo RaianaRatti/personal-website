@@ -1173,6 +1173,33 @@ mark {
   }
 }
 
+/* ---------- document viewer: same full screen as a level ---------- */
+html:has(.viewer[open]) {
+  overflow: hidden;
+}
+.viewer__pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  min-height: 0;
+  padding: 28px 16px 48px;
+  overflow-y: auto;
+  background: var(--paper);
+}
+.viewer__page {
+  display: block;
+  width: min(100%, 900px);
+  height: auto;
+  background: #fff;
+  box-shadow: var(--px);
+}
+.viewer__status {
+  margin: auto;
+  color: var(--ink-3);
+  text-align: center;
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 760px) {
   .saves {

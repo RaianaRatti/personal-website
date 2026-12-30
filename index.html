@@ -44,6 +44,7 @@
             </button>
             <a class="icon-btn pop" href="https://linkedin.com/in/raiana-ratti" target="_blank" rel="noopener" aria-label="LinkedIn" data-icon="linkedin"></a>
             <a class="icon-btn pop" href="https://github.com/RaianaRatti" target="_blank" rel="noopener" aria-label="GitHub" data-icon="github"></a>
+            <a class="icon-btn pop" href="files/raiana-ratti-resume.pdf" data-doc="Resume" aria-haspopup="dialog" aria-label="Resume" title="Resume" data-icon="doc"></a>
           </div>
         </div>
         <a class="scroll-cue" href="#about" aria-label="Scroll down" data-icon="down"></a>
@@ -60,7 +61,7 @@
                 <span class="save__name">Raiana</span>
                 <span class="kv"><span>Class</span><b>CS + Math</b></span>
                 <span class="kv"><span>Base</span><b>UMich</b></span>
-                <span class="kv"><span>GPA</span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>3.96</b></span>
+                <span class="kv"><span>GPA</span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>3.95</b></span>
               </span>
             </span>
           </button>
@@ -117,6 +118,24 @@
         <div class="log__body">
           <ol class="log__menu" id="log-menu" aria-label="Entries"></ol>
           <div class="stage" id="log-detail" aria-live="polite"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="log viewer" id="viewer" aria-labelledby="viewer-title">
+      <div class="log__inner">
+        <header class="log__head">
+          <span class="log__icon" data-icon="doc"></span>
+          <div>
+            <p class="log__kicker">Files</p>
+            <h2 id="viewer-title">Documents</h2>
+          </div>
+          <a class="close-btn" id="viewer-download" aria-label="Download" title="Download" data-icon="down" download></a>
+          <button type="button" class="close-btn" id="viewer-close" aria-label="Close" data-icon="close" autofocus></button>
+        </header>
+        <div class="log__body">
+          <ol class="log__menu" id="viewer-menu" aria-label="Documents"></ol>
+          <div class="viewer__pages" id="viewer-pages" aria-live="polite"></div>
         </div>
       </div>
     </dialog>

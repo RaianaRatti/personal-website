@@ -1,0 +1,205 @@
+%-------------------------------------------------------------------------------
+% Raiana Ratti — Resume
+% Template based on Jake Gutierrez's popular resume template (MIT License)
+% Compile with: pdflatex raiana-ratti-resume.tex
+%-------------------------------------------------------------------------------
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+% Page style
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-0.5in}
+\addtolength{\textheight}{1.0in}
+\setlength{\footskip}{5pt}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-4pt}\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generated PDF is machine readable / ATS friendly
+\pdfgentounicode=1
+
+%-------------------------------------------------------------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1\vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{#2} \\
+      \small#3 & \small #4 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0pt, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*, label={--}, labelsep=0.5em]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge Raiana Ratti} \\ \vspace{1pt}
+    \small Ann Arbor, Michigan $|$ \href{mailto:raianaratti@gmail.com}{\underline{raianaratti@gmail.com}} $|$
+    \href{https://linkedin.com/in/raiana-ratti}{\underline{linkedin.com/in/raiana-ratti}} $|$
+    \href{https://github.com/RaianaRatti}{\underline{github.com/RaianaRatti}}
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of Michigan, College of Engineering}{Aug 2025 -- Dec 2028}
+      {B.S.E. in Computer Science; Minor in Mathematics}{Ann Arbor, Michigan}
+      \resumeItemListStart
+        \resumeItem{GPA: 3.95/4.0}
+        \resumeItem{Relevant Coursework: Discrete Mathematics, Multivariable Calculus, Differential Equations, Data Structures and Algorithms, Computer Organization}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Qualcomm - Multidisciplinary Design Program (MDP)}{Jan 2027 -- Incoming}
+      {\textbf{Student Researcher}}{Ann Arbor, Michigan}
+      \resumeItemListStart
+        \resumeItem{Selected for a Qualcomm-sponsored industry research project through the University of Michigan MDP}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Autonomous MBE - College of Engineering}{Sep 2026 -- Present}
+      {\textbf{Undergraduate Research Assistant}}{Ann Arbor, Michigan}
+      \resumeItemListStart
+        \resumeItem{Authoring the MBE section of a forthcoming Q1-journal review on RHEED-guided closed-loop III-N epitaxy}
+        \resumeItem{Developing a CV model with 2 M.S. students mapping RHEED to strain to find optimal III-N growth conditions}
+        \resumeItem{Using RHEED streak spacing and oscillations to regress strain on substrate temperature, V/III ratio, growth rate}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Dakdan International, Sports Media Inc.}{Jun 2026 -- Sep 2026}
+      {\textbf{SWE AI Intern Lead}}{Remote}
+      \resumeItemListStart
+        \resumeItem{Architected a multi-tenant AI outbound voice platform in Node.js/TypeScript on Twilio, RingCentral, and OpenAI APIs}
+        \resumeItem{Built async job-queue orchestration, multi-provider failover, secured webhook ingestion, and persistent call state}
+        \resumeItem{Integrated a real-time STT $\rightarrow$ LLM $\rightarrow$ TTS pipeline into live calls, with CRM sync and calendar booking}
+        \resumeItem{Led code reviews and system design as Navigator; won Outstanding Performance awards in June and July 2026}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {FutureHouse}{Apr 2026 -- Sep 2026}
+      {\textbf{SWE Full-Stack Intern}}{Remote}
+      \resumeItemListStart
+        \resumeItem{Engineered workflow execution in Next.js on GoHighLevel APIs, automating Email, SMS, and doc dispatch}
+        \resumeItem{Built real-time click tracking on Next.js, Supabase, and REST APIs via dynamic link rewriting and redirect endpoints}
+        \resumeItem{Persisted UI config via Next.js Server Actions; refactored dynamic theming across 6 React/Tailwind templates}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+
+      \resumeSubheading
+        {SEMI Chip the Future Challenge $|$ Python, PyTorch, Computer Vision}{Oct 2026 -- Present}
+        {\textbf{Team Lead}}{Ann Arbor, Michigan}
+          \resumeItemListStart
+            \resumeItem{Selected as 1 of 5 US finalist teams for the international round; paired with researchers and funded to prototype}
+            \resumeItem{Developing LatticeLock, a physics-based RHEED canonicalization so one growth model transfers across MBE chambers}
+          \resumeItemListEnd
+
+
+      \resumeSubheading
+        {M-Fly Autonomous Drone $|$ Python, OpenCV, Computer Vision}{Aug 2025 -- Present}
+        {\textbf{CV Lead}}{Ann Arbor, Michigan}
+        \resumeItemListStart
+          \resumeItem{Leading CV for autonomous SUAS payload delivery, building object-detection pipelines that localize drop-off coordinates}
+          \resumeItem{Implemented RANSAC homography estimation for outlier-robust alignment and panoramic stitching of aerial imagery}
+          \resumeItem{Parallelized frame capture, preprocessing, and stitching across threads to meet real-time SUAS runtime limits}
+        \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+
+%-----------AWARDS-----------
+\section{Awards}
+  \resumeSubHeadingListStart
+    \item[]
+    \small{
+    \begin{itemize}[leftmargin=*, label={--}, labelsep=0.5em]
+      \resumeItem{\textbf{William J. Branstrom Freshman Prize}: University of Michigan award for the top 5\% of the freshman class by GPA}
+      \resumeItem{\textbf{Aryabhatta 2024 Math Challenge}: Ranked in the top 1,700 of 550,000 CBSE students nationally}
+      \resumeItem{\textbf{MHacks 2026, Best Use of Solana}: Won the Solana track at MLH's MHacks 2026 and a \$1,000 grant}
+    \end{itemize}
+    }
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+  \resumeSubHeadingListStart
+    \item[]
+    \small{
+    \begin{itemize}[leftmargin=*, label={--}, labelsep=0.5em]
+      \resumeItem{\textbf{Languages}: Python, C++, C, TypeScript, JavaScript, SQL, MATLAB, Bash}
+      \resumeItem{\textbf{Machine Learning and CV}: PyTorch, scikit-learn, OpenCV, NumPy, Pandas, Hugging Face, librosa, SciPy, RANSAC}
+      \resumeItem{\textbf{Backend and APIs}: Node.js, Next.js, React, FastAPI, Flask, REST, WebSockets, Twilio, OpenAI and Anthropic APIs}
+      \resumeItem{\textbf{Data and DevOps}: PostgreSQL, Supabase, MongoDB, SQLite, Docker, Git, GitHub Actions, Linux, pytest}
+    \end{itemize}
+    }
+  \resumeSubHeadingListEnd
+
+%-------------------------------------------
+\end{document}
